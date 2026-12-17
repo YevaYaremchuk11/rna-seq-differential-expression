@@ -92,6 +92,15 @@ metadata <- data.frame(
   treatments = treatments_ordered
 )
 
+# Validate sample identifiers and treatment metadata before processing.
+stopifnot(
+  !anyNA(metadata$sample),
+  !anyNA(metadata$gsm),
+  !anyNA(metadata$treatments),
+  anyDuplicated(metadata$sample) == 0,
+  anyDuplicated(metadata$gsm) == 0
+)
+
 metadata$treatment_clean <- gsub(
   "treatment: ",
   "",
